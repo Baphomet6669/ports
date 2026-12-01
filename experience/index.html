@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Shivam Singh - Professional Experience">
+  <title>Experience | Shivam Singh</title>
+
+  <!--
+    STANDALONE PAGE:
+    No external CSS, JavaScript, icon library, CDN, or web-font connection.
+    All styling and animations are included in this HTML file.
+  -->
+
+  <style>
+    :root {
+      --navy: #080b4b;
+      --orange: #ff9108;
+      --orange-deep: #f58200;
+      --ink: #11131a;
+      --muted: #4b4e59;
+      --page: #f7f7f8;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--page);
+      color: var(--ink);
+      /* Poppins-like rounded system fallback; no remote font is loaded. */
+      font-family: "Poppins", "Trebuchet MS", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------------- NAVBAR ---------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      min-height: 7.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem clamp(1.6rem, 7vw, 7.2rem);
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 2px 10px rgba(15, 20, 35, .08);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+
+    .brand img {
+      display: block;
+      width: auto;
+      height: clamp(3.5rem, 5vw, 5.5rem);
+      max-width: min(42vw, 22rem);
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-check {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 4.4rem;
+      height: 4.4rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      border-radius: .8rem;
+    }
+
+    .menu-lines, .menu-lines::before, .menu-lines::after {
+      display: block;
+      width: 3rem;
+      height: .45rem;
+      border-radius: 1rem;
+      background: var(--navy);
+      content: "";
+      transition: transform .25s ease, top .25s ease, opacity .2s ease;
+      position: relative;
+    }
+
+    .menu-lines::before { position: absolute; top: -.9rem; }
+    .menu-lines::after { position: absolute; top: .9rem; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.2rem, 2vw, 2.5rem);
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      color: #17202b;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: .7rem 0;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #2b24b8; }
+
+    /* ---------------- EXPERIENCE ---------------- */
+    .experience {
+      min-height: calc(100vh - 7.4rem);
+      padding: 2.2rem clamp(1.6rem, 6vw, 6rem) 5rem;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255,145,8,.045), transparent 24rem),
+        var(--page);
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: .3rem auto 0;
+      max-width: 90rem;
+      animation: heading-in .7s ease both;
+    }
+
+    .heading-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      color: #111216;
+      font-size: clamp(3.4rem, 6vw, 5.2rem);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -.12rem;
+    }
+
+    .heading-icon {
+      width: clamp(3.6rem, 5vw, 5rem);
+      height: clamp(3.6rem, 5vw, 5rem);
+      flex: 0 0 auto;
+      fill: currentColor;
+    }
+
+    .quote {
+      max-width: 72rem;
+      margin: 1.3rem auto 3.5rem;
+      color: #111216;
+      text-align: center;
+      font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+      line-height: 1.55;
+      font-weight: 750;
+    }
+
+    .timeline {
+      position: relative;
+      width: min(100%, 94rem);
+      margin: 0 auto;
+      padding: .3rem 0 1rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: .9rem;
+      border-radius: 2rem;
+      background: var(--navy);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      width: 50%;
+      padding: 1.1rem 3.2rem 1.1rem 0;
+      min-height: 15.5rem;
+      opacity: 0;
+      animation: card-slide .75s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: .12s; }
+    .timeline-item:nth-child(2) { animation-delay: .28s; }
+    .timeline-item:nth-child(3) { animation-delay: .44s; }
+    .timeline-item:nth-child(4) { animation-delay: .60s; }
+    .timeline-item:nth-child(5) { animation-delay: .76s; }
+    .timeline-item:nth-child(6) { animation-delay: .92s; }
+
+    .timeline-item:nth-child(even) {
+      margin-left: 50%;
+      padding: 1.1rem 0 1.1rem 3.2rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      z-index: 2;
+      top: 2.1rem;
+      right: -2.15rem;
+      display: grid;
+      place-items: center;
+      width: 5.4rem;
+      height: 5.4rem;
+      border: .7rem solid var(--orange);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 7px rgba(0,0,0,.08);
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      right: auto;
+      left: -2.15rem;
+    }
+
+    .timeline-dot svg {
+      width: 2.5rem;
+      height: 2.5rem;
+      fill: currentColor;
+    }
+
+    .experience-card {
+      position: relative;
+      min-height: 12.8rem;
+      padding: 2.3rem 2.5rem 2rem;
+      border-radius: 1.1rem;
+      background: linear-gradient(115deg, var(--orange), var(--orange-deep));
+      color: #080808;
+      box-shadow: 0 7px 16px rgba(169, 94, 0, .10);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      top: 2.5rem;
+      right: 100%;
+      width: 0;
+      height: 0;
+      border-top: 1.7rem solid transparent;
+      border-bottom: 1.7rem solid transparent;
+      border-right: 1.8rem solid var(--orange);
+    }
+
+    .timeline-item:nth-child(even) .experience-card::before {
+      right: auto;
+      left: 100%;
+      border-right: 0;
+      border-left: 1.8rem solid var(--orange);
+    }
+
+    .experience-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 25px rgba(169, 94, 0, .2);
+      filter: saturate(1.04);
+    }
+
+    .experience-card h2 {
+      margin: 0 0 .6rem;
+      font-size: clamp(1.9rem, 2.8vw, 2.7rem);
+      line-height: 1.35;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .experience-card h3 {
+      margin: 0 0 .2rem;
+      font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+      line-height: 1.4;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .experience-card p {
+      font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+      line-height: 1.5;
+      font-weight: 450;
+    }
+
+    .back-home-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2.2rem auto 0;
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      min-height: 6.5rem;
+      padding: 1.5rem 3.4rem;
+      border-radius: .9rem;
+      background: #2700b7;
+      color: #fff;
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+      font-weight: 650;
+      box-shadow: 0 7px 18px rgba(39,0,183,.22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .back-home:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 11px 23px rgba(39,0,183,.3);
+    }
+
+    .back-arrow { font-size: 2.5rem; line-height: 1; }
+
+    .footer-note {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #626571;
+      font-size: 1.25rem;
+    }
+
+    /* ---------------- MOBILE ---------------- */
+    @media (max-width: 760px) {
+      .site-header {
+        min-height: 7.4rem;
+        padding: 1.1rem 2rem;
+      }
+
+      .menu-toggle { display: flex; }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0 2rem;
+        max-height: 0;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 12px rgba(0,0,0,.08);
+        transition: max-height .3s ease, padding .3s ease;
+      }
+
+      .nav-links li { border-top: 1px solid #eee; }
+      .nav-links a { display: block; padding: 1.3rem .4rem; font-size: 1.55rem; }
+
+      .nav-check:checked ~ .nav-links {
+        max-height: 38rem;
+        padding-top: .7rem;
+        padding-bottom: 1rem;
+      }
+
+      .nav-check:checked + .menu-toggle .menu-lines { background: transparent; }
+      .nav-check:checked + .menu-toggle .menu-lines::before { top: 0; transform: rotate(45deg); }
+      .nav-check:checked + .menu-toggle .menu-lines::after { top: 0; transform: rotate(-45deg); }
+
+      .experience { padding: 2rem 2rem 4rem; }
+      .heading-title { gap: .9rem; font-size: clamp(3rem, 8vw, 4.4rem); }
+      .heading-icon { width: 3.7rem; height: 3.7rem; }
+      .quote { margin: 1.4rem auto 3rem; font-size: clamp(1.45rem, 4vw, 1.9rem); }
+
+      .timeline {
+        width: 100%;
+        padding: 0 0 0 0;
+      }
+
+      /* Mobile layout intentionally places every card on the right,
+         matching the supplied Experience screenshot. */
+      .timeline::before {
+        left: 2.1rem;
+        width: .85rem;
+        transform: none;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 1rem 0 2.6rem 6.3rem;
+      }
+
+      .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        top: 2rem;
+        left: -.0rem;
+        right: auto;
+        width: 5.2rem;
+        height: 5.2rem;
+        border-width: .65rem;
+      }
+
+      .timeline-dot svg { width: 2.35rem; height: 2.35rem; }
+
+      .experience-card {
+        min-height: 0;
+        padding: 2rem 2rem 1.8rem;
+        border-radius: 1.05rem;
+      }
+
+      .experience-card::before,
+      .timeline-item:nth-child(even) .experience-card::before {
+        top: 2.3rem;
+        right: 100%;
+        left: auto;
+        border-top-width: 1.5rem;
+        border-bottom-width: 1.5rem;
+        border-right: 1.6rem solid var(--orange);
+        border-left: 0;
+      }
+
+      .experience-card h2 { font-size: clamp(1.85rem, 5.2vw, 2.3rem); }
+      .experience-card h3 { font-size: clamp(1.55rem, 4.4vw, 1.9rem); }
+      .experience-card p { font-size: clamp(1.35rem, 3.8vw, 1.6rem); }
+
+      .back-home-wrap { margin-top: 1rem; }
+      .back-home { min-height: 5.8rem; padding: 1.4rem 2.5rem; }
+    }
+
+    @media (max-width: 360px) {
+      .experience { padding-right: 1.3rem; padding-left: 1.3rem; }
+      .timeline-item, .timeline-item:nth-child(even) { padding-left: 5.8rem; }
+      .timeline::before { left: 1.8rem; }
+      .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+        left: -.1rem;
+        width: 4.8rem;
+        height: 4.8rem;
+      }
+      .experience-card { padding: 1.7rem 1.5rem; }
+    }
+
+    @keyframes card-slide {
+      from { opacity: 0; transform: translateX(-35px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes heading-in {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+/* ---------------- RESPONSIVE HEADER + DEVICE SCALING FIX ---------------- */
+    /* Keep desktop styling intact; scale the rem-based layout for smaller screens. */
+    @media (min-width: 761px) and (max-width: 1100px) {
+      html { font-size: 12px; }
+      .site-header { gap: 1.5rem; padding-left: 2.4rem; padding-right: 2.4rem; }
+      .nav-links { gap: clamp(.8rem, 1.35vw, 1.5rem); }
+      .nav-links a { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 760px) {
+      html { font-size: 10px; }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        min-height: 7rem;
+        width: 100%;
+        padding: 1rem 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+
+      .brand img {
+        height: clamp(3.6rem, 11vw, 4.6rem);
+        max-width: min(52vw, 19rem);
+      }
+
+      .nav-check {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        flex: 0 0 4.4rem;
+        width: 4.4rem;
+        height: 4.4rem;
+        margin-left: auto;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .menu-lines, .menu-lines::before, .menu-lines::after {
+        width: 2.5rem;
+        height: .25rem;
+        border-radius: 1rem;
+      }
+      .menu-lines::before { top: -.75rem; }
+      .menu-lines::after { top: .75rem; }
+
+      /* nav itself stays in the header; its list becomes the dropdown panel. */
+      .site-header nav {
+        position: static;
+        display: block;
+        width: 0;
+        height: 0;
+        flex: 0 0 0;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 0;
+        padding: 0 1.8rem;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        background: #fff;
+        box-shadow: 0 8px 14px rgba(0,0,0,.10);
+        transition: max-height .28s ease, padding .28s ease, opacity .2s ease, visibility .2s ease;
+      }
+
+      .nav-links li { border-top: 1px solid #eee; }
+      .nav-links li:first-child { border-top: 0; }
+      .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 1.25rem .5rem;
+        font-size: 1.6rem;
+        line-height: 1.35;
+      }
+
+      /* IMPORTANT: nav-links is inside nav, not a sibling of the checkbox. */
+      .nav-check:checked ~ nav .nav-links {
+        max-height: 42rem;
+        padding-top: .7rem;
+        padding-bottom: 1rem;
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .nav-check:checked + .menu-toggle .menu-lines { background: transparent; }
+      .nav-check:checked + .menu-toggle .menu-lines::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      .nav-check:checked + .menu-toggle .menu-lines::after {
+        top: 0;
+        transform: rotate(-45deg);
+      }
+
+      .experience { padding: 2rem 1.8rem 3.5rem; }
+      .section-heading { width: 100%; }
+      .heading-title {
+        gap: .8rem;
+        font-size: clamp(2.8rem, 8vw, 3.8rem);
+        letter-spacing: -.06rem;
+        line-height: 1.15;
+      }
+      .heading-icon { width: 3.2rem; height: 3.2rem; }
+      .quote {
+        width: 100%;
+        max-width: 65rem;
+        margin: 1.3rem auto 2.8rem;
+        font-size: clamp(1.45rem, 4vw, 1.8rem);
+        line-height: 1.5;
+      }
+
+      .timeline { width: 100%; padding: 0; }
+      .timeline::before {
+        left: 1.8rem;
+        width: .6rem;
+        transform: none;
+      }
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 1rem 0 2.2rem 5.4rem;
+      }
+      .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        top: 1.8rem;
+        left: -.05rem;
+        right: auto;
+        width: 4.2rem;
+        height: 4.2rem;
+        border-width: .5rem;
+      }
+      .timeline-dot svg { width: 2rem; height: 2rem; }
+      .experience-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 1.7rem 1.6rem;
+        border-radius: 1rem;
+        overflow-wrap: anywhere;
+      }
+      .experience-card::before,
+      .timeline-item:nth-child(even) .experience-card::before {
+        top: 1.8rem;
+        right: 100%;
+        left: auto;
+        border-top-width: 1.2rem;
+        border-bottom-width: 1.2rem;
+        border-right: 1.3rem solid var(--orange);
+        border-left: 0;
+      }
+      .experience-card h2 { font-size: clamp(1.75rem, 5vw, 2.15rem); line-height: 1.3; }
+      .experience-card h3 { font-size: clamp(1.5rem, 4.2vw, 1.8rem); line-height: 1.35; }
+      .experience-card p { font-size: clamp(1.35rem, 3.8vw, 1.6rem); line-height: 1.45; }
+      .back-home-wrap { margin-top: .8rem; }
+      .back-home {
+        min-height: 4.8rem;
+        max-width: 100%;
+        padding: 1.2rem 2rem;
+        gap: .8rem;
+        font-size: 1.65rem;
+      }
+      .back-arrow { font-size: 2rem; }
+      .footer-note { padding: 2rem 1rem; font-size: 1.2rem; }
+    }
+
+    @media (max-width: 380px) {
+      html { font-size: 9px; }
+      .site-header { padding-left: 1.4rem; padding-right: 1.4rem; }
+      .experience { padding-left: 1.3rem; padding-right: 1.3rem; }
+      .timeline::before { left: 1.6rem; }
+      .timeline-item, .timeline-item:nth-child(even) { padding-left: 4.9rem; }
+      .timeline-dot, .timeline-item:nth-child(even) .timeline-dot {
+        width: 3.9rem;
+        height: 3.9rem;
+      }
+      .experience-card { padding: 1.5rem 1.3rem; }
+    }
+
+    @media (max-width: 320px) {
+      .heading-title { font-size: 2.5rem; gap: .5rem; }
+      .heading-icon { width: 2.8rem; height: 2.8rem; }
+      .timeline-item, .timeline-item:nth-child(even) { padding-left: 4.5rem; }
+    }
+
+  
+
+    /* ==========================================================
+       FINAL RESPONSIVE REFINEMENT
+       Keeps the original content, colours, links and animations,
+       while bringing desktop/tablet proportions under control.
+       ========================================================== */
+    @media (min-width: 761px) {
+      html {
+        /* Prevent the oversized rem-based desktop layout. */
+        font-size: clamp(11px, .85vw, 13px);
+      }
+
+      .site-header {
+        min-height: 5.8rem;
+        padding: .75rem clamp(1.5rem, 4vw, 4.5rem);
+        gap: 1.5rem;
+      }
+
+      .brand img {
+        height: 3.7rem;
+        max-width: min(22vw, 17rem);
+      }
+
+      .nav-links {
+        gap: clamp(.65rem, 1.25vw, 1.45rem);
+        flex-wrap: nowrap;
+      }
+
+      .nav-links a {
+        font-size: clamp(.95rem, .95vw, 1.12rem);
+        font-weight: 650;
+        padding: .55rem 0;
+        white-space: nowrap;
+      }
+
+      .experience {
+        min-height: calc(100vh - 5.8rem);
+        padding: 2rem clamp(1.5rem, 4vw, 4rem) 3.2rem;
+      }
+
+      .section-heading {
+        max-width: 76rem;
+      }
+
+      .heading-title {
+        gap: .85rem;
+        font-size: clamp(2.7rem, 3.3vw, 3.8rem);
+        letter-spacing: -.07rem;
+      }
+
+      .heading-icon {
+        width: clamp(2.6rem, 3.2vw, 3.6rem);
+        height: clamp(2.6rem, 3.2vw, 3.6rem);
+      }
+
+      .quote {
+        max-width: 66rem;
+        margin: 1rem auto 2.5rem;
+        font-size: clamp(1.12rem, 1.45vw, 1.42rem);
+        line-height: 1.55;
+        font-weight: 650;
+      }
+
+      .timeline {
+        width: min(100%, 78rem);
+        padding-top: .2rem;
+      }
+
+      .timeline::before {
+        width: .55rem;
+      }
+
+      .timeline-item {
+        min-height: 10.8rem;
+        padding: .8rem 2.5rem .8rem 0;
+      }
+
+      .timeline-item:nth-child(even) {
+        padding: .8rem 0 .8rem 2.5rem;
+      }
+
+      .timeline-dot {
+        top: 1.55rem;
+        right: -1.65rem;
+        width: 4.1rem;
+        height: 4.1rem;
+        border-width: .5rem;
+      }
+
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: -1.65rem;
+      }
+
+      .timeline-dot svg {
+        width: 1.9rem;
+        height: 1.9rem;
+      }
+
+      .experience-card {
+        min-height: 8.8rem;
+        padding: 1.35rem 1.7rem 1.25rem;
+        border-radius: .85rem;
+      }
+
+      .experience-card::before {
+        top: 1.8rem;
+        border-top-width: 1.2rem;
+        border-bottom-width: 1.2rem;
+        border-right-width: 1.3rem;
+      }
+
+      .timeline-item:nth-child(even) .experience-card::before {
+        border-left-width: 1.3rem;
+      }
+
+      .experience-card h2 {
+        margin-bottom: .35rem;
+        font-size: clamp(1.45rem, 1.7vw, 1.85rem);
+        line-height: 1.3;
+      }
+
+      .experience-card h3 {
+        margin-bottom: .15rem;
+        font-size: clamp(1.12rem, 1.35vw, 1.4rem);
+        line-height: 1.35;
+      }
+
+      .experience-card p {
+        font-size: clamp(1rem, 1.1vw, 1.15rem);
+        line-height: 1.45;
+      }
+
+      .back-home-wrap {
+        margin-top: 1.5rem;
+      }
+
+      .back-home {
+        min-height: 3.6rem;
+        padding: .8rem 1.8rem;
+        gap: .65rem;
+        border-radius: .65rem;
+        font-size: 1.1rem;
+      }
+
+      .back-arrow {
+        font-size: 1.5rem;
+      }
+
+      .footer-note {
+        padding: 1.6rem 1rem;
+        font-size: .95rem;
+      }
+    }
+
+    /* Compact laptop/tablet widths: keep the complete navbar on one line. */
+    @media (min-width: 761px) and (max-width: 900px) {
+      html { font-size: 11px; }
+      .site-header { padding-left: 1.3rem; padding-right: 1.3rem; gap: .8rem; }
+      .brand img { height: 3.1rem; max-width: 12rem; }
+      .nav-links { gap: .65rem; }
+      .nav-links a { font-size: .88rem; }
+      .experience { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+
+    /* Small screens retain the existing hamburger navigation and
+       single-column timeline, with comfortable readable sizing. */
+    @media (max-width: 760px) {
+      .site-header { min-height: 6.2rem; }
+      .menu-toggle { width: 4rem; height: 4rem; flex-basis: 4rem; }
+      .menu-lines, .menu-lines::before, .menu-lines::after {
+        width: 2.35rem;
+        height: .23rem;
+      }
+      .experience { padding-top: 1.8rem; }
+      .heading-title { font-size: clamp(2.5rem, 7.5vw, 3.5rem); }
+      .quote { font-size: clamp(1.35rem, 3.8vw, 1.65rem); }
+      .experience-card h2 { font-size: clamp(1.65rem, 4.8vw, 2rem); }
+      .experience-card h3 { font-size: clamp(1.35rem, 4vw, 1.65rem); }
+      .experience-card p { font-size: clamp(1.2rem, 3.5vw, 1.45rem); }
+    }
+
+    @media (max-width: 380px) {
+      .heading-title { font-size: 2.45rem; }
+      .quote { font-size: 1.3rem; }
+    }
+
+
+
+    /* ---------------- EXPERIENCE REVEAL ANIMATIONS ---------------- */
+    .section-heading { animation: experience-heading-in .85s cubic-bezier(.2,.75,.25,1) both; }
+    .timeline::before { transform-origin: top; animation: timeline-grow .9s .2s ease-out both; }
+    @keyframes experience-heading-in {
+      from { opacity: 0; transform: translateY(-22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes timeline-grow {
+      from { transform: translateX(-50%) scaleY(0); }
+      to { transform: translateX(-50%) scaleY(1); }
+    }
+    @media (max-width: 760px) {
+      @keyframes timeline-grow {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+    }
+    /* Consistent Experience animations on desktop, tablet and mobile. */
+    .section-heading { animation: heading-in .85s cubic-bezier(.2,.7,.25,1) both; }
+    .timeline::before { transform-origin: top; animation: timeline-grow .95s .18s cubic-bezier(.2,.7,.25,1) both; }
+    .timeline-dot { transform-origin: center; }
+    .timeline-item.is-visible .timeline-dot { animation: dot-pop .55s .08s cubic-bezier(.2,.8,.2,1) both; }
+
+    /* JS adds motion-ready only after it is available, so content never stays hidden. */
+    .motion-ready .timeline-item {
+      opacity: 0;
+      animation: none;
+      transform: translateX(-46px);
+      transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1);
+      will-change: opacity, transform;
+    }
+    .motion-ready .timeline-item:nth-child(even) { transform: translateX(46px); }
+    .motion-ready .timeline-item.is-visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot { transition: transform .45s ease, box-shadow .45s ease; }
+    .timeline-item.is-visible .timeline-dot {
+      animation: dot-pop .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes dot-pop {
+      0% { transform: scale(.55) rotate(-35deg); }
+      75% { transform: scale(1.12) rotate(7deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+    .experience-card { transition: transform .28s ease, box-shadow .28s ease, filter .28s ease; }
+
+    /* ---------------- OPTIONAL DOCUMENT BUTTON ---------------- */
+    .experience-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+    .document-view-btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+      border:0; border-radius:999px; padding:.62rem 1rem;
+      background:var(--navy); color:#fff; font-family:inherit; font-size:.92rem; font-weight:600; line-height:1.2;
+      cursor:pointer; box-shadow:0 3px 9px rgba(8,11,75,.16);
+      transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .document-view-btn:hover { background:#211a9a; transform:translateY(-2px); box-shadow:0 6px 14px rgba(8,11,75,.22); }
+    .document-view-btn:focus-visible, .document-modal-close:focus-visible, .document-download:focus-visible { outline:3px solid #ffb84d; outline-offset:3px; }
+
+    /* ---------------- DOCUMENT PREVIEW POPUP ---------------- */
+    .document-modal {
+      position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center;
+      padding:1rem; background:rgba(7,10,30,.72); backdrop-filter:blur(5px);
+    }
+    .document-modal.is-open { display:flex; animation:modal-backdrop-in .2s ease both; }
+    .document-modal-panel {
+      width:min(920px, 96vw); height:min(82vh, 760px); display:flex; flex-direction:column;
+      overflow:hidden; background:#fff; border-radius:14px; box-shadow:0 22px 70px rgba(0,0,0,.3);
+      animation:modal-panel-in .28s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .document-modal-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 1rem; border-bottom:1px solid #e8e8ef; }
+    .document-modal-title { min-width:0; color:#171827; font-size:1rem; font-weight:750; overflow-wrap:anywhere; }
+    .document-modal-tools { display:flex; align-items:center; gap:.6rem; flex-shrink:0; }
+    .document-download { display:inline-flex; align-items:center; justify-content:center; padding:.55rem .85rem; border-radius:8px; background:var(--navy); color:#fff; font-size:.85rem; font-weight:650; }
+    .document-modal-close { width:36px; height:36px; border:0; border-radius:8px; background:#f0f1f5; color:#171827; font-size:1.5rem; line-height:1; cursor:pointer; }
+    .document-modal-body { flex:1; min-height:0; background:#f1f2f6; }
+    .document-modal-body iframe { display:block; width:100%; height:100%; border:0; background:#fff; }
+    .document-modal-message { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.85rem; height:100%; padding:2rem; text-align:center; color:#33384a; }
+    .document-modal-message strong { font-size:1.15rem; }
+    .document-modal-message p { max-width:38rem; line-height:1.6; }
+    @keyframes modal-backdrop-in { from {opacity:0} to {opacity:1} }
+    @keyframes modal-panel-in { from {opacity:0; transform:translateY(18px) scale(.98)} to {opacity:1; transform:translateY(0) scale(1)} }
+    body.modal-open { overflow:hidden; }
+    @media (max-width:600px) {
+      .document-modal { padding:.45rem; }
+      .document-modal-panel { width:100%; height:90vh; border-radius:10px; }
+      .document-modal-header { padding:.7rem; }
+      .document-modal-title { font-size:.9rem; }
+      .document-download { padding:.5rem .65rem; font-size:.78rem; }
+      .document-view-btn { font-size:.88rem; }
+    }
+</style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Home"><img src="/assets/images/mr.png" alt="Mr Singh logo"></a>
+
+    <!-- CSS-only mobile menu; no JavaScript required. -->
+    <input class="nav-check" type="checkbox" id="nav-check" aria-label="Toggle navigation">
+    <label class="menu-toggle" for="nav-check" aria-label="Open navigation menu">
+      <span class="menu-lines"></span>
+    </label>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="/#home">Home</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#education">Education</a></li>
+        <li><a href="/#work">Project</a></li>
+        <li><a href="/#experience" aria-current="page">Experience</a></li>
+        <li><a href="/certificate/">Certification</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="experience" id="experience">
+      <div class="section-heading">
+        <h1 class="heading-title">
+          <svg class="heading-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M22 7h20a7 7 0 0 1 7 7v7h5a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6h5v-7a7 7 0 0 1 7-7Zm-1 14h22v-6H21v6Zm-17 17h24v5h8v-5h24v8H4v-8Z"/>
+          </svg>
+          <span>Experience</span>
+        </h1>
+        <p class="quote">Every experience in your life is being orchestrated to teach you something you need to know to move forward.</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- EXPERIENCE CARD 01
+             To add another experience, copy this complete timeline-item block,
+             paste it below the last one, and edit company, role, and dates.
+             The timeline and responsive layout adjust automatically. -->
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M22 7h20a7 7 0 0 1 7 7v7h5a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6h5v-7a7 7 0 0 1 7-7Zm-1 14h22v-6H21v6Zm-17 8h24v5h8v-5h24v8H4v-8Z"/></svg>
+          </span>
+          <div class="experience-card">
+            <h2>Self Employed</h2>
+            <h3>Full Stack Developer</h3>
+            <p>Oct 2021 - Present</p>
+          </div>
+        </article>
+
+        <!-- EXPERIENCE CARD 02 -->
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M22 7h20a7 7 0 0 1 7 7v7h5a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6h5v-7a7 7 0 0 1 7-7Zm-1 14h22v-6H21v6Zm-17 8h24v5h8v-5h24v8H4v-8Z"/></svg>
+          </span>
+          <div class="experience-card">
+            <h2>Sharath Shetty &amp; Associates</h2>
+            <h3>Chartered Accountants</h3>
+            <p>06/08/2022 - 29/11/2022</p>
+          </div>
+           
+ <button
+  class="document-view-btn"
+  type="button"
+  data-document="SSA-Experience.pdf"
+  data-document-name="Sharath Experience Letter">
+
+  View Document
+
+</button>
+        </article>
+
+        <!-- EXPERIENCE CARD 03 -->
+        <article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M22 7h20a7 7 0 0 1 7 7v7h5a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6h5v-7a7 7 0 0 1 7-7Zm-1 14h22v-6H21v6Zm-17 8h24v5h8v-5h24v8H4v-8Z"/></svg>
+          </span>
+          <div class="experience-card">
+            <h2>Phulo Multi Graphics</h2>
+            <h3>Graphic Design</h3>
+            <p>30/04/2023 - 01/06/2023</p>
+          </div>
+        </article>
+
+        <!-- COPY THE ARTICLE ABOVE TO ADD EXPERIENCE CARD 04, 05, 06... -->
+      </div>
+
+      <div class="back-home-wrap">
+        <a class="back-home" href="/#home">
+          <span class="back-arrow" aria-hidden="true">←</span>
+          <span>Back To Home</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    Designed with care by Shivam Singh
+  </footer>
+
+
+  <!-- Document preview popup. Documents are configured in EXPERIENCE_DOCUMENTS below. -->
+  <div class="document-modal" id="documentModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="documentModalTitle">
+    <div class="document-modal-panel" role="document">
+      <div class="document-modal-header">
+        <div class="document-modal-title" id="documentModalTitle">Document Preview</div>
+        <div class="document-modal-tools">
+          <a class="document-download" id="documentDownload" href="#" download>Download</a>
+          <button class="document-modal-close" id="documentModalClose" type="button" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+      <div class="document-modal-body" id="documentModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ================================================================
+       ADD YOUR DOCUMENTS HERE
+       - Put files in a folder named "documents" beside this HTML file.
+       - Use the exact Experience heading as the key.
+       - PDF: opens inside the popup.
+       - JPG/PNG/WebP: opens inside the popup.
+       - DOC/DOCX: download/open option appears; convert to PDF for popup preview.
+       - Remove an entry (or leave an empty array) to hide its document button.
+       ================================================================ */
+    const EXPERIENCE_DOCUMENTS = {
+      "Sharath Shetty & Associates": [
+        // Example: { label: "Experience Letter", url: "documents/sharath-experience-letter.pdf" },
+        // Example: { label: "Appointment Letter", url: "documents/appointment-letter.docx" }
+      ],
+      "Self Employed": [
+        // Add documents here only if you want a button on this card.
+      ],
+      "Phulo Multi Graphics": [
+        // Add documents here only if you want a button on this card.
+      ]
+    };
+
+    (function () {
+      const items = Array.from(document.querySelectorAll('.timeline-item'));
+      if ('IntersectionObserver' in window) {
+        document.body.classList.add('motion-ready');
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16, rootMargin: '0px 0px -35px 0px' });
+        items.forEach((item, index) => {
+          item.style.transitionDelay = (index % 2) * 90 + 'ms';
+          observer.observe(item);
+        });
+        // Safety fallback for older embedded browsers / unusual viewport implementations.
+        window.setTimeout(() => {
+          items.forEach(item => {
+            if (!item.classList.contains('is-visible') && item.getBoundingClientRect().top < window.innerHeight + 80) {
+              item.classList.add('is-visible');
+            }
+          });
+        }, 1400);
+      } else {
+        items.forEach(item => item.classList.add('is-visible'));
+      }
+
+      const modal = document.getElementById('documentModal');
+      const modalTitle = document.getElementById('documentModalTitle');
+      const modalBody = document.getElementById('documentModalBody');
+      const downloadLink = document.getElementById('documentDownload');
+      const closeButton = document.getElementById('documentModalClose');
+      let lastFocusedElement = null;
+
+      function showDocument(doc) {
+        if (!doc || !doc.url) return;
+        lastFocusedElement = document.activeElement;
+        const url = doc.url;
+        const label = doc.label || 'Document Preview';
+        const extension = (url.split('?')[0].split('.').pop() || '').toLowerCase();
+        modalTitle.textContent = label;
+        downloadLink.href = url;
+        downloadLink.setAttribute('download', url.split('/').pop().split('?')[0] || 'document');
+        modalBody.replaceChildren();
+
+        if (extension === 'pdf') {
+          const frame = document.createElement('iframe');
+          frame.title = label;
+          frame.src = url;
+          modalBody.appendChild(frame);
+        } else if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'].includes(extension)) {
+          const image = document.createElement('img');
+          image.src = url;
+          image.alt = label;
+          image.style.cssText = 'display:block;max-width:100%;max-height:100%;object-fit:contain;margin:auto';
+          modalBody.style.display = 'grid';
+          modalBody.appendChild(image);
+        } else {
+          const message = document.createElement('div');
+          message.className = 'document-modal-message';
+          const heading = document.createElement('strong');
+          heading.textContent = 'This file is ready to open';
+          const note = document.createElement('p');
+          note.textContent = (extension === 'doc' || extension === 'docx')
+            ? 'Word documents are not rendered directly by most browsers. Use Download to open this file in Microsoft Word, or save a PDF copy and add that PDF here for an in-popup preview.'
+            : 'Your browser may not support an in-popup preview for this file type. Use Download to open it with a compatible application.';
+          message.append(heading, note);
+          modalBody.style.display = 'flex';
+          modalBody.appendChild(message);
+        }
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        closeButton.focus();
+      }
+
+      function closeDocument() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        modalBody.replaceChildren();
+        modalBody.style.display = '';
+        if (lastFocusedElement) lastFocusedElement.focus();
+      }
+
+      Object.entries(EXPERIENCE_DOCUMENTS).forEach(([experienceName, docs]) => {
+        if (!Array.isArray(docs) || !docs.length) return;
+        const card = items.find(item => item.querySelector('h2')?.textContent.trim() === experienceName);
+        if (!card) return;
+        const cardContent = card.querySelector('.experience-card');
+        if (!cardContent) return;
+        const actions = document.createElement('div');
+        actions.className = 'experience-actions';
+        docs.forEach(doc => {
+          if (!doc || !doc.url) return;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'document-view-btn';
+          button.textContent = '▣ ' + (doc.label || 'View Document');
+          button.addEventListener('click', () => showDocument(doc));
+          actions.appendChild(button);
+        });
+        if (actions.children.length) cardContent.appendChild(actions);
+      });
+
+      // Reliable handler for manually-added HTML document buttons.
+      // Expose a global function as well as delegated handling so the button
+      // works even when the card markup is edited later.
+      window.openExperienceDocument = function (button) {
+        if (!button) return;
+        const rawUrl = button.getAttribute('data-document');
+        const label = button.getAttribute('data-document-name') ||
+                      button.textContent.trim() || 'Document Preview';
+        if (!rawUrl) {
+          modalTitle.textContent = 'Document path missing';
+          modalBody.textContent = 'Add the exact PDF filename to the data-document attribute.';
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('modal-open');
+          return;
+        }
+        const resolvedUrl = new URL(rawUrl, document.baseURI).href;
+        showDocument({ url: resolvedUrl, label: label });
+      };
+
+      // Direct binding for buttons already present in the HTML.
+      document.querySelectorAll('.document-view-btn[data-document]').forEach(button => {
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          window.openExperienceDocument(this);
+        });
+      });
+
+      // Delegated fallback for any document buttons added dynamically later.
+      document.addEventListener('click', event => {
+        const target = event.target;
+        const button = target && target.closest ? target.closest('.document-view-btn[data-document]') : null;
+        if (!button) return;
+        event.preventDefault();
+        window.openExperienceDocument(button);
+      });
+
+      closeButton.addEventListener('click', closeDocument);
+      modal.addEventListener('click', event => { if (event.target === modal) closeDocument(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeDocument();
+      });
+    })();
+  </script>
+
+</body>
+</html>
